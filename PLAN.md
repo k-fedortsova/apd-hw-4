@@ -102,12 +102,12 @@ xcodebuild -resolvePackageDependencies -project Catinder.xcodeproj
 xcodebuild build \
   -project Catinder.xcodeproj \
   -scheme Catinder \
-  -destination 'platform=iOS Simulator,name=iPhone 17'
+  -destination 'platform=iOS Simulator,name=iPhone Air,OS=27.0'
 
 xcodebuild test \
   -project Catinder.xcodeproj \
   -scheme Catinder \
-  -destination 'platform=iOS Simulator,name=iPhone 17' \
+  -destination 'platform=iOS Simulator,name=iPhone Air,OS=27.0' \
   -derivedDataPath /tmp/catinder-derived \
   -parallel-testing-enabled NO
 ```
