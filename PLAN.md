@@ -8,6 +8,10 @@ The application uses UIKit and the supplied `FixtureCatService`. It does not int
 
 The application supports cat discovery, breed filtering, favorites management, persistence across launches, loading and error states, and accessible UI elements.
 
+### Required environment
+
+The required Xcode 26.3 is incompatible with my macOS version (Golden Gate). I used Xcode 27.0 and the iOS 27.0 simulator, updated GitHub Actions accordingly, and successfully passed all tests. This is a deviation from the specified environment, but allowed me to verify the project in a consistent, working setup.
+
 ## 2. Architecture and design decisions
 
 - **Presentation:** `CatinderViewController` manages Discovery and Favorites screens, user interactions, rendering, and an explicit loading state (`idle`, `loading`, `loaded`, `failed`).
