@@ -9,22 +9,20 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         options connectionOptions: UIScene.ConnectionOptions
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
+
+        let persistence = CatinderPersistence()
+        if ProcessInfo.processInfo.environment["CATINDER_RESET"] == "1" {
+            persistence.reset()
+        }
+
+        let scenario = ProcessInfo.processInfo.environment["CATINDER_SCENARIO"]
+        let service = FixtureCatService(failFirst: scenario == "fail-first")
+        let appController = CatinderViewController(service: service, persistence: persistence)
+        let navigationController = UINavigationController(rootViewController: appController)
+        navigationController.navigationBar.prefersLargeTitles = true
+
         let window = UIWindow(windowScene: windowScene)
-        let controller = UIViewController()
-        controller.view.backgroundColor = .systemBackground
-        controller.view.accessibilityIdentifier = "hw4Starter"
-        let label = UILabel()
-        label.text = "HW4 Starter"
-        label.font = .preferredFont(forTextStyle: .title1)
-        label.textAlignment = .center
-        label.accessibilityIdentifier = "HW4 Starter"
-        controller.view.addSubview(label)
-        label.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: controller.view.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: controller.view.centerYAnchor)
-        ])
-        window.rootViewController = UINavigationController(rootViewController: controller)
+        window.rootViewController = navigationController
         window.makeKeyAndVisible()
         self.window = window
     }
